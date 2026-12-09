@@ -1656,6 +1656,50 @@ Switch to TODO otherwise"
   (require 'evil-org-agenda)
   (evil-org-agenda-set-keys))
 
+(use-package org-roam
+  :defer t
+  :custom
+  (org-roam-capture-templates
+   '(("d" "default" plain
+	  "%?"
+	  :target
+	  (file+head
+	   "%<%Y%m%d%H%M%S>-${slug}.org"
+	   "#+title: ${title}\n")
+	  :unnarrowed t)
+	 ("r" "Zotero Reference" plain
+	  "%?"
+	  :target
+	  (file+head
+	   "%<%Y%m%d%H%M%S>-${citar-citekey}.org"
+	   "#+title: Notes on ${citar-title} (${citar-citekey})\n#+subtitle:${citar-author}, ${citar-date}\n#+created: %U\n#+last_modified: %U\n\n")
+	  :unnarrowed t)))
+  (org-roam-directory "~/org/org-roam")
+  :general
+  (general-nmap
+	"<leader> n l" 'org-roam-buffer-toggle
+	"<leader> n c" 'org-roam-capture
+	"<leader> n f" 'org-roam-node-find
+	"<leader> n g" 'org-roam-graph
+	"<leader> n i" 'org-roam-node-insert
+	"<leader> n a r" 'org-roam-alias-remove
+	"<leader> n a a" 'org-roam-alias-add
+	;; Dailies
+	"<leader> n d D" 'org-roam-dailies-capture-date
+	"<leader> n d N" 'org-roam-dailies-capture-today
+	"<leader> n d T" 'org-roam-dailies-capture-tomorrow
+	"<leader> n d f" 'org-roam-dailies-goto-date
+	"<leader> n d t" 'org-roam-dailies-goto-tomorrow
+	"<leader> n d y" 'org-roam-dailies-goto-yesterday
+	"<leader> n d n" 'org-roam-dailies-goto-today
+	"<leader> n d b" 'org-roam-dailies-goto-previous-note
+	"<leader> n d f" 'org-roam-dailies-goto-next-note)
+  :config
+  ;; If you're using a vertical completion framework, you might want a more informative completion interface
+  (setq org-roam-node-display-template (concat "${title:*} " (propertize "${tags:10}" 'face 'org-tag)))
+  (org-roam-db-autosync-mode))
+
+
 (use-package move-dup
   :straight t
   :general
