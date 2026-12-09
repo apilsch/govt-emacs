@@ -233,6 +233,14 @@ BUFFER and ALIST are as for `display-buffer-full-frame'."
                          (number-to-string (length package-activated-list))))))))
 
 
+;;; SERVER
+(use-package server
+  :ensure nil
+  :config
+  (unless (server-running-p)
+	(server-start)))
+
+
 ;;; DIRED
 ;; In Emacs, the `dired' package provides a powerful and built-in file manager
 ;; that allows you to navigate and manipulate files and directories directly
@@ -1656,6 +1664,14 @@ Switch to TODO otherwise"
   (require 'evil-org-agenda)
   (evil-org-agenda-set-keys))
 
+;;; ORG ROAM
+;; Org-roam is a plain-text knowledge management system. It brings
+;; some of Roam's more powerful features into the Org-mode ecosystem.
+;;
+;; Org-roam borrows principles from the Zettelkasten method, providing
+;; a solution for non-hierarchical note-taking. It should also work as
+;; a plug-and-play solution for anyone already using Org-mode for
+;; their personal wiki.
 (use-package org-roam
   :straight t
   :defer t
