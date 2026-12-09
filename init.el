@@ -1657,6 +1657,7 @@ Switch to TODO otherwise"
   (evil-org-agenda-set-keys))
 
 (use-package org-roam
+  :straight t
   :defer t
   :custom
   (org-roam-capture-templates
